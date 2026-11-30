@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agri Nova - 4-in-1 Farm System</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f0f7ee;color:#1a2e1a}
+header{background:#1b5e20;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+.top{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}select,button,input{padding:10px;border-radius:10px;border:1px solid #ccc;font-size:15px}button{background:#2e7d32;color:#fff;border:none;cursor:pointer}button.off{background:#666}
+.badge{background:#ffeb3b;color:#222;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+main{padding:14px;max-width:900px;margin:auto;padding-bottom:90px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big{font-size:28px;font-weight:800}.muted{color:#666;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;overflow-x:auto;border-top:1px solid #ddd}
+nav button{flex:1;background:#fff;color:#222;border:none;padding:10px 4px;font-size:12px;white-space:nowrap}nav button.active{background:#1b5e20;color:#fff}
+.hidden{display:none}label{display:block;margin:8px 0 4px;font-weight:600}input,select{width:100%}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.alert{border-left:5px solid #e65100}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><h1>🌱 Agri Nova</h1><p id="subtitle">Solar-powered 4-in-1 Farm System • Rover + Bot + Drone + Submarine</p>
+<div class="top"><select id="lang" onchange="setLang(this.value)"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select><span class="badge">● OFFLINE • Connected to Rover</span><span class="badge" style="background:#fff">DEMO MODE</span></div></header>
+<main>
+<div id="setup" class="card"><h2>👋 Farmer Profile - First Time Setup</h2><p class="muted">Saved offline on this phone. No internet needed.</p>
+<label>Farmer Name</label><input id="fName" placeholder="e.g. Mohammed Abyadh">
+<label>Farm Name</label><input id="farmName" placeholder="e.g. Mass Farm">
+<label>Acres</label><input id="acres" type="number" placeholder="e.g. 2">
+<label>Crop</label><select id="crop"><option>Vegetables</option><option>Banana</option><option>Coconut</option><option>Paddy</option></select><br><br>
+<button onclick="saveProfile()">Save & Open Farm →</button></div>
+
+<div id="app" class="hidden">
+<div class="card"><b id="welcome">Welcome</b><div class="muted" id="farmInfo"></div><button onclick="editProfile()" style="margin-top:8px;background:#eee;color:#222">Edit Profile</button></div>
+
+<!-- DASHBOARD -->
+<section data-tab="home"><div class="grid">
+<div class="card"><div>💧 Soil Moisture</div><div class="big">62%</div><div class="muted">Good - No watering needed now</div></div>
+<div class="card"><div>🚰 Water Tank</div><div class="big">78%</div><div class="muted">Submarine filled from well</div></div>
+<div class="card"><div>☀️ Solar Battery</div><div class="big">92%</div><div class="muted">Charging - Rover</div></div>
+<div class="card"><div>⚠️ Alerts</div><div class="big">2</div><div class="muted">1 Disease • 1 Silt</div></div></div>
+<div class="card"><h3>Today's Status</h3><p>✅ Rover: Patrolling & Guarding<br>✅ Bot: Checked 120 plants<br>✅ Drone: Flew 1 time, found 1 dry patch<br>✅ Submarine: Well OK, Water Good</p></div></section>
+
+<!-- ROVER -->
+<section data-tab="rover" class="hidden"><div class="card"><h3>🤖 Rover - The Guard</h3><p>Status: <b>Patrolling</b> • Battery 92% • Night Vision ON</p><div class="row"><button onclick="alert('Patrol Mode ON - Demo')">Patrol ON</button><button class="off" onclick="alert('Guard Mode ON - Demo')">Guard Mode</button></div><br><div class="row"><button>⬆️ Forward</button><button>⬇️ Back</button></div><br><div class="row"><button>⬅️ Left</button><button>➡️ Right</button><button class="off">⏹️ Stop</button></div><p class="muted">TODO: Replace demo buttons with real Rover Bluetooth commands.</p></div></section>
+
+<!-- BOT -->
+<section data-tab="bot" class="hidden"><div class="card"><h3>🌱 Agri Bot - The Worker</h3><p>Status: Ready • Soil Zone A: Dry • Zone B: Wet</p><div class="row"><button onclick="alert('Planting seeds - Demo')">Plant Seeds</button><button onclick="alert('Watering only dry soil - Demo')">Water Dry Soil</button></div><br><div class="row"><button onclick="alert('Checking plants - Demo')">Check Plants</button><button onclick="alert('Spraying only sick plant - Demo')">Spray Sick Plant Only</button></div></div></section>
+
+<!-- DRONE -->
+<section data-tab="drone" class="hidden"><div class="card"><h3>🚁 Drone - The Eye</h3><p>Status: Landed on Rover • Battery 88%</p><div class="row"><button onclick="alert('Drone Launch - Demo')">🚀 Launch</button><button class="off" onclick="alert('Drone Land - Demo')">Land</button></div><br><div style="background:#c8e6c9;height:180px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center">🗺️ FARM MAP<br>🟢 Healthy • 🟡 Dry Patch (1)<br>🔴 Disease Spot (1)</div><p>Found: 1 dry patch, 1 early disease spot</p></div></section>
+
+<!-- WELL -->
+<section data-tab="well" class="hidden"><div class="card"><h3>🌊 Submarine - The Well Guy</h3><p>Water Level: <b>78%</b> • Quality: <b>Good</b> • Silt: Medium</p><div class="row"><button onclick="alert('Pumping water to Rover - Demo')">Pump Water to Rover</button><button onclick="alert('Cleaning silt - Demo')">Clean Silt</button></div><p class="muted">Well Depth: 42 ft • Last Check: Today 9:00 AM</p></div></section>
+
+<!-- DISEASE -->
+<section data-tab="disease" class="hidden"><div class="card alert"><h3>⚠️ Disease Alert</h3><p><b>Tomato Plant - Zone A</b><br>AI Result: Early Leaf Disease • Confidence: 87%<br>Action: Spray ONLY this plant</p><button>Spray This Plant Only</button></div><div class="card"><h3>✅ Healthy</h3><p>119 / 120 plants healthy. Caught on Day 1.</p></div></section>
+
+<!-- REPORTS -->
+<section data-tab="reports" class="hidden"><div class="card"><h3>📊 Reports / History</h3><table><tr><th>Date</th><th>Water</th><th>Checked</th><th>Disease</th></tr><tr><td>Today</td><td>120 L</td><td>120</td><td>1</td></tr><tr><td>Yesterday</td><td>90 L</td><td>118</td><td>0</td></tr><tr><td>2 days ago</td><td>110 L</td><td>115</td><td>1</td></tr></table><br><button>Export Report (Demo)</button></div><div class="card"><p class="muted">Demo Mode - No hardware connected yet. Ready for Rover Bluetooth.<br>Built for Agri Nova - Solar 4-in-1 Farm System.</p></div></section>
+</div>
+</main>
+<nav id="nav" class="hidden">
+<button class="active" onclick="showTab('home',this)">🏠 Home</button><button onclick="showTab('rover',this)">🤖 Rover</button><button onclick="showTab('bot',this)">🌱 Bot</button><button onclick="showTab('drone',this)">🚁 Drone</button><button onclick="showTab('well',this)">🌊 Well</button><button onclick="showTab('disease',this)">⚠️ Disease</button><button onclick="showTab('reports',this)">📊 Reports</button>
+</nav>
+<script>
+const T={en:{welcome:'Welcome'},ta:{welcome:'வணக்கம்'},hi:{welcome:'नमस्ते'}};
+function setLang(l){document.getElementById('welcome').innerText=(T[l]||T.en).welcome+', '+(localStorage.getItem('agri_farmer')||'Farmer')}
+function showTab(t,btn){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.querySelector('section[data-tab="'+t+'"]').classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function saveProfile(){let n=document.getElementById('fName').value||'Farmer';let f=document.getElementById('farmName').value||'My Farm';let a=document.getElementById('acres').value||'2';let c=document.getElementById('crop').value;localStorage.setItem('agri_farmer',n);localStorage.setItem('agri_farm',f+' • '+a+' acres • '+c);openApp()}
+function openApp(){document.getElementById('setup').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('nav').classList.remove('hidden');document.getElementById('welcome').innerText='Welcome, '+localStorage.getItem('agri_farmer');document.getElementById('farmInfo').innerText=localStorage.getItem('agri_farm')}
+function editProfile(){document.getElementById('setup').classList.remove('hidden');document.getElementById('app').classList.add('hidden');document.getElementById('nav').classList.add('hidden')}
+if(localStorage.getItem('agri_farmer')) openApp();
+</script></body></html>
